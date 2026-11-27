@@ -48,6 +48,7 @@ resource "aws_apigatewayv2_route" "backend" {
     "PUT /api/admin/events/{id}",
     "DELETE /api/admin/events/{id}",
     "GET /api/admin/events/{id}/entries",
+    "DELETE /api/admin/events/{id}/entries/{profileId}",
     "POST /api/admin/events/{id}/image/upload",
     "PUT /api/admin/events/{id}/image",
     "DELETE /api/admin/events/{id}/image",

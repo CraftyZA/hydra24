@@ -69,8 +69,9 @@ public class EntryRepository {
         database.update(SAVE, eventId, profileId, classId, attendance, cost);
     }
 
-    public void delete(long eventId, long profileId) {
-        database.update(DELETE, eventId, profileId);
+    /** Removes the person's entry at this event. False when they had none. */
+    public boolean delete(long eventId, long profileId) {
+        return database.update(DELETE, eventId, profileId) > 0;
     }
 
     public List<MyEntry> listForProfile(long profileId) {
