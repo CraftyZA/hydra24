@@ -72,7 +72,7 @@ should follow. Read it; don't change it from here.
   (small and large phones, tablet, desktop, portrait and landscape).
 - **No-scroll layout.** Every page fits one screen with no scrolling. There are
   two exceptions: phones in landscape, where pages may scroll, and pages whose
-  text can be any length (event details), which scroll down but never sideways
+  content can be any length (calendar, event details), which scroll down but never sideways
   (`body.scrolling-page`). Content shrinks to fit (see `ui/styles.css`). Long
   forms split into steps (`Form.steps`) and long lists page
   (`createPagedList`). If a page holds more content than fits

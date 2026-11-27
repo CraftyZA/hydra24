@@ -35,8 +35,8 @@ body {
   }
 }
 
-/* A page whose content can be any length (event details). The page scrolls down,
-   never sideways. */
+/* A page whose content can be any length (calendar, event details). The page
+   scrolls down, never sideways. */
 body.scrolling-page {
   height: auto;
   min-height: 100dvh;
@@ -723,6 +723,66 @@ a.row-card:focus-visible {
 
 .pager-position {
   font-size: 0.9rem;
+}
+
+/* Calendar: a scrolling grid of event cards, image on top. One column on small
+   phones, two where there is room. */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: rgba(13, 13, 13, 0.85);
+  border: 1px solid #1a1a1a;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.event-card:hover,
+.event-card:focus-visible {
+  border-color: #1da5ff;
+  outline: none;
+}
+
+.event-card-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.event-card-placeholder {
+  display: flex;
+  aspect-ratio: 3 / 2;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #0b4f7a, #1da5ff);
+}
+
+.event-card-name {
+  padding: 8px 10px 2px;
+  font-weight: 600;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.event-card-detail {
+  padding: 0 10px;
+  font-size: 0.85rem;
+  color: #bbb;
+}
+
+.event-card-detail:last-child {
+  padding-bottom: 8px;
 }
 
 /* Event details: facts, the entry form and long text blocks. */

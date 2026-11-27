@@ -2,18 +2,31 @@
     const status = document.getElementById('status');
     const typeFilter = document.getElementById('type-filter');
     const whenFilter = document.getElementById('when-filter');
+    const eventGrid = document.getElementById('events');
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
     let events = [];
     let typeLabels = {};
 
-    function renderEvent(event) {
-        return el('a', {class: 'row-card', href: `/events/calendar/event.html?id=${event.id}`},
-            el('span', {class: 'row-title', text: event.name}),
-            el('span', {class: 'row-detail', text: `${Format.dateRange(event.startsOn, event.days)} - ${typeLabels[event.eventType]}`}));
+    function renderCover(event) {
+        if (event.imagePath) {
+            return el('img', {class: 'event-card-image', src: event.imagePath, alt: '', loading: 'lazy'});
+        }
+        return el('span', {class: 'event-card-image event-card-placeholder', text: event.name.charAt(0).toUpperCase()});
     }
 
-    const list = createPagedList(document.getElementById('events'), renderEvent, 'No events to show.');
+    function renderEvent(event) {
+        return el('a', {class: 'event-card', href: `/events/calendar/event.html?id=${event.id}`},
+            renderCover(event),
+            el('span', {class: 'event-card-name', text: event.name}),
+            el('span', {class: 'event-card-detail', text: Format.dateRange(event.startsOn, event.days)}),
+            el('span', {class: 'event-card-detail', text: typeLabels[event.eventType]}));
+    }
+
+    function showEvents(chosen) {
+        eventGrid.replaceChildren(...chosen.map(renderEvent));
+        showStatus(status, chosen.length ? '' : 'No events to show.');
+    }
 
     function hasEnded(event) {
         const lastDay = new Date(`${event.startsOn}T23:59:59`).getTime() + (event.days - 1) * MS_PER_DAY;
@@ -26,7 +39,7 @@
             const typeMatches = !typeFilter.value || event.eventType === typeFilter.value;
             return typeMatches && hasEnded(event) === wantPast;
         });
-        list.show(wantPast ? chosen.reverse() : chosen);
+        showEvents(wantPast ? chosen.reverse() : chosen);
     }
 
     try {
