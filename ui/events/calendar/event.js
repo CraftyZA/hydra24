@@ -96,7 +96,7 @@
         if (!event.entriesOpen) {
             showStatus(entryStatus, 'Entries are closed.');
         } else if (!profile) {
-            entryStatus.replaceChildren('Complete your ', el('a', {href: '/profile/profile.html', text: 'profile'}), ' to enter.');
+            entryStatus.replaceChildren('Complete your ', el('a', {href: '/profile/my-profile.html', text: 'profile'}), ' to enter.');
             entryStatus.hidden = false;
         } else {
             showEntryForm(event, classes, entry, profile);
