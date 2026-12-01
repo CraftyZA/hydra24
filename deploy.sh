@@ -8,6 +8,10 @@ set -euo pipefail
 #   --html        deploy ui/ only: no backend build, no terraform apply
 cd "$(dirname "$0")"
 
+# Terraform (and its S3 state) and the AWS CLI both read this. Set AWS_PROFILE
+# before running to use another profile.
+export AWS_PROFILE="${AWS_PROFILE:-MouseBen}"
+
 IAC_DIR="iac"
 UI_DIR="ui"
 BACKEND_DIR="backend"
