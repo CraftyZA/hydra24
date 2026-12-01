@@ -42,7 +42,7 @@ echo ""
 terraform -chdir="$IAC_DIR" init -input=false > /dev/null
 if [ "$SKIP_APPLY" = false ]; then
     echo "Step 2/4: Applying hydra24 infrastructure..."
-    terraform -chdir="$IAC_DIR" apply -input=false
+    terraform -chdir="$IAC_DIR" apply -input=false -auto-approve
 else
     echo "Step 2/4: Skipping terraform apply"
 fi
