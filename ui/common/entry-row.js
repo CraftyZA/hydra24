@@ -9,5 +9,5 @@ function renderEntryRow(entry) {
     return el('a', {class: 'row-card', href: `/events/calendar/event.html?id=${entry.eventId}`},
         el('span', {class: 'row-title', text: entry.eventName}),
         el('span', {class: 'row-detail', text: Format.date(entry.startsOn)}),
-        el('span', {class: 'row-detail', text: `${entry.className} - ${entry.attendance} - ${Format.money(entry.cost)}`}));
+        el('span', {class: 'row-detail', text: `${entry.className} - ${entry.entryTypeName} - ${entry.attendance} - ${Format.money(entry.cost)}`}));
 }

@@ -6,5 +6,6 @@ import java.math.BigDecimal;
 
 /** The caller's entry at one event. */
 @RegisterForReflection
-public record Entry(long classId, String className, String attendance, String attendanceLabel, BigDecimal cost) {
+public record Entry(long classId, String className, long entryTypeId, String entryTypeName,
+                    String attendance, String attendanceLabel, BigDecimal cost) {
 }

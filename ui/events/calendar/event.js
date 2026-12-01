@@ -35,7 +35,7 @@
     }
 
     function describeEntry(entry) {
-        return `You are entered: ${entry.className}, ${entry.attendanceLabel}, ${Format.money(entry.cost)}.`;
+        return `You are entered: ${entry.className}, ${entry.entryTypeName}, ${entry.attendanceLabel}, ${Format.money(entry.cost)}.`;
     }
 
     function showEntry(entry) {
@@ -72,10 +72,11 @@
         }
     }
 
-    function showEntryForm(event, classes, entry, profile) {
+    function showEntryForm(event, classes, entryTypes, entry, profile) {
         Form.fillSelect(entryForm.elements.classId, classes.map(function (c) {
             return {value: c.id, label: `${c.name} - ${Format.money(c.cost)}`};
         }), 'Choose...');
+        Form.fillSelect(entryForm.elements.entryTypeId, entryTypes, 'Choose...');
         Form.fillSelect(entryForm.elements.attendance, event.attendanceOptions);
         Form.write(entryForm, entry || {classId: profile.preferredClassId, attendance: event.attendanceOptions[0].value});
         entryForm.addEventListener('submit', submitEntry);
@@ -88,10 +89,11 @@
             showStatus(entryStatus, event.entriesOpen ? 'Log in or register to enter.' : 'Entries are closed.');
             return;
         }
-        const [entry, profile, classes] = await Promise.all([
+        const [entry, profile, classes, entryTypes] = await Promise.all([
             refreshEntry(),
             Api.get('/api/me/profile'),
-            Api.getPublic(`/api/events/${eventId}/classes`)
+            Api.getPublic(`/api/events/${eventId}/classes`),
+            Api.getPublic('/api/entry-types')
         ]);
         if (!event.entriesOpen) {
             showStatus(entryStatus, 'Entries are closed.');
@@ -99,7 +101,7 @@
             entryStatus.replaceChildren('Complete your ', el('a', {href: '/profile/my-profile.html', text: 'profile'}), ' to enter.');
             entryStatus.hidden = false;
         } else {
-            showEntryForm(event, classes, entry, profile);
+            showEntryForm(event, classes, entryTypes, entry, profile);
         }
     }
 

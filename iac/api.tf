@@ -38,6 +38,7 @@ resource "aws_apigatewayv2_route" "backend" {
     "GET /api/events/{id}/entry",
     "PUT /api/events/{id}/entry",
     "DELETE /api/events/{id}/entry",
+    "GET /api/entry-types",
 
     "GET /api/admin/classes",
     "POST /api/admin/classes",

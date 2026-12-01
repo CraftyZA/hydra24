@@ -28,6 +28,9 @@ public class EntryService {
     ClassRepository classes;
 
     @Inject
+    EntryTypeRepository entryTypes;
+
+    @Inject
     ProfileRepository profiles;
 
     public Optional<Entry> find(UUID cognitoSub, long eventId) {
@@ -45,11 +48,14 @@ public class EntryService {
         if (!event.offersAttendance(form.attendance())) {
             throw ApiErrors.badRequest("Choose which days you will attend.");
         }
+        if (!entryTypes.exists(form.entryTypeId())) {
+            throw ApiErrors.badRequest("Choose water or land assault.");
+        }
         PricedClass chosen = classes.listEnabledFor(event.eventType()).stream()
                 .filter(c -> c.id() == form.classId())
                 .findFirst()
                 .orElseThrow(() -> ApiErrors.badRequest("That class is not available for this event."));
-        entries.save(eventId, profileId, chosen.id(), form.attendance(), chosen.cost());
+        entries.save(eventId, profileId, chosen.id(), form.entryTypeId(), form.attendance(), chosen.cost());
     }
 
     public void withdraw(UUID cognitoSub, long eventId) {

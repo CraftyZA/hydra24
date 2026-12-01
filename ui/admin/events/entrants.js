@@ -27,7 +27,7 @@
         return el('div', {class: 'row-card row-card-with-action'},
             el('div', {class: 'row-text'},
                 el('span', {class: 'row-title', text: `#${entrant.profileId} ${entrant.firstName} ${entrant.lastName}`}),
-                el('span', {class: 'row-detail', text: `${entrant.className} - ${entrant.attendance} - ${Format.money(entrant.cost)}`}),
+                el('span', {class: 'row-detail', text: `${entrant.className} - ${entrant.entryTypeName} - ${entrant.attendance} - ${Format.money(entrant.cost)}`}),
                 el('span', {class: 'row-detail', text: entrant.cellphone})),
             remove);
     }

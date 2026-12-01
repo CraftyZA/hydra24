@@ -14,17 +14,20 @@ import java.util.Optional;
 public class EntryRepository {
 
     private static final String FIND = """
-            SELECT e.class_id, c.name AS class_name, e.attendance, e.cost
+            SELECT e.class_id, c.name AS class_name, e.entry_type_id, t.name AS entry_type_name,
+                   e.attendance, e.cost
               FROM entries e
               JOIN classes c ON c.id = e.class_id
+              JOIN entry_types t ON t.id = e.entry_type_id
              WHERE e.event_id = ? AND e.profile_id = ?
             """;
 
     private static final String SAVE = """
-            INSERT INTO entries (event_id, profile_id, class_id, attendance, cost)
-            VALUES (?, ?, ?, ?, ?)
+            INSERT INTO entries (event_id, profile_id, class_id, entry_type_id, attendance, cost)
+            VALUES (?, ?, ?, ?, ?, ?)
             ON CONFLICT (event_id, profile_id) DO UPDATE
                SET class_id = EXCLUDED.class_id,
+                   entry_type_id = EXCLUDED.entry_type_id,
                    attendance = EXCLUDED.attendance,
                    cost = EXCLUDED.cost
             """;
@@ -33,20 +36,22 @@ public class EntryRepository {
 
     private static final String LIST_FOR_PROFILE = """
             SELECT e.event_id, ev.name AS event_name, ev.starts_on,
-                   c.name AS class_name, e.attendance, e.cost
+                   c.name AS class_name, t.name AS entry_type_name, e.attendance, e.cost
               FROM entries e
               JOIN events ev ON ev.id = e.event_id
               JOIN classes c ON c.id = e.class_id
+              JOIN entry_types t ON t.id = e.entry_type_id
              WHERE e.profile_id = ?
              ORDER BY ev.starts_on DESC
             """;
 
     private static final String LIST_FOR_EVENT = """
             SELECT e.profile_id, p.first_name, p.last_name, p.cellphone,
-                   c.name AS class_name, e.attendance, e.cost
+                   c.name AS class_name, t.name AS entry_type_name, e.attendance, e.cost
               FROM entries e
               JOIN profiles p ON p.id = e.profile_id
               JOIN classes c ON c.id = e.class_id
+              JOIN entry_types t ON t.id = e.entry_type_id
              WHERE e.event_id = ?
              ORDER BY c.sort_order, p.last_name, p.first_name
             """;
@@ -58,6 +63,8 @@ public class EntryRepository {
         return database.queryOne(FIND, row -> new Entry(
                         row.getLong("class_id"),
                         row.getString("class_name"),
+                        row.getLong("entry_type_id"),
+                        row.getString("entry_type_name"),
                         row.getString("attendance"),
                         Attendance.label(row.getString("attendance")),
                         row.getBigDecimal("cost")),
@@ -65,8 +72,8 @@ public class EntryRepository {
     }
 
     /** Enters the person, or changes their existing entry at this event. */
-    public void save(long eventId, long profileId, long classId, String attendance, BigDecimal cost) {
-        database.update(SAVE, eventId, profileId, classId, attendance, cost);
+    public void save(long eventId, long profileId, long classId, long entryTypeId, String attendance, BigDecimal cost) {
+        database.update(SAVE, eventId, profileId, classId, entryTypeId, attendance, cost);
     }
 
     /** Removes the person's entry at this event. False when they had none. */
@@ -80,6 +87,7 @@ public class EntryRepository {
                         row.getString("event_name"),
                         row.getObject("starts_on", LocalDate.class),
                         row.getString("class_name"),
+                        row.getString("entry_type_name"),
                         Attendance.label(row.getString("attendance")),
                         row.getBigDecimal("cost")),
                 profileId);
@@ -92,6 +100,7 @@ public class EntryRepository {
                         row.getString("last_name"),
                         row.getString("cellphone"),
                         row.getString("class_name"),
+                        row.getString("entry_type_name"),
                         Attendance.label(row.getString("attendance")),
                         row.getBigDecimal("cost")),
                 eventId);

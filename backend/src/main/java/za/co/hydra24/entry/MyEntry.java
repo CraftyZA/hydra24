@@ -8,5 +8,5 @@ import java.time.LocalDate;
 /** One line in a member's list of their entries. */
 @RegisterForReflection
 public record MyEntry(long eventId, String eventName, LocalDate startsOn, String className,
-                      String attendance, BigDecimal cost) {
+                      String entryTypeName, String attendance, BigDecimal cost) {
 }
